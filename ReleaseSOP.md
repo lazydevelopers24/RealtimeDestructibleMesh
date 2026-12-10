@@ -76,3 +76,19 @@ Release Validation은 아래와 같은 내용을 검증합니다.
 ## IV. 배포
 - Github Release로 나온 파일을 FAB에 제출합니다.
 - Change Log는 Github Release의 Release Note를 글자 수 제한에 맞게 요약해 적어줍니다.
+
+### UE 5.8 호환 버전 추가
+
+기존 UE 5.7 파일을 Fab에 유지하고, 검증한 릴리즈 커밋에서 UE 5.8용 Win64 소스 ZIP을 별도로 만듭니다. 저장소의 `.uplugin`은 5.7을 기준으로 두며, UAT가 5.8 패키지 안의 `.uplugin`에 `EngineVersion`을 `5.8.0`으로 기록합니다.
+
+저장소 루트에서 실행합니다.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Scripts\Build-FabPackage.ps1 -EngineRoot 'C:\Program Files\Epic Games\UE_5.8' -OutputDirectory 'C:\_pkg\fab'
+```
+
+1. 생성된 `RealtimeDestruction_UE5.8.zip`을 Drive의 `RealtimeDestructibleMesh/Release`에 올리고, 링크가 있는 뷰어가 로그인 없이 다운로드할 수 있게 설정합니다.
+2. Fab에서 **Publish → Listings → Realtime Destructible Mesh → Included Files → Unreal Engine → Create New Version**으로 이동합니다.
+3. UE 5.8을 선택하고 ZIP 다운로드 링크를 등록한 뒤 변경 사항을 저장하고 심사를 요청합니다. Fab의 UE 5.8 자동 빌드 결과를 확인합니다.
+
+[Fab 코드 플러그인 업데이트 안내](https://dev.epicgames.com/documentation/fab/publishing-assets-for-sale-or-free-download-in-fab#unreal-engine-formats)

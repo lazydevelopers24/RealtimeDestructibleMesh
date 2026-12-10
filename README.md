@@ -52,7 +52,7 @@ Ideal for placing destructible cover or obstacles such as pillars, walls, crates
 ## Installation
 
 ### Requirements
-- Unreal Engine 5.7 or later
+- Unreal Engine 5.7, or Unreal Engine 5.8 for builds from source
 - Windows
 - C++ project (for full customization)
 
